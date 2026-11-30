@@ -1,0 +1,242 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PetCare | Gestão Pet Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="logo">🐾</span>
+      <span>PetCare<small>GESTÃO PET SHOP</small></span>
+    </a>
+    <nav>
+      <a href="#clientes">Clientes</a>
+      <a href="#pets">Pets</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#agendamentos">Agendamentos</a>
+    </nav>
+    <span class="status"><i></i> Sistema de gestão</span>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CUIDADO QUE VAI ALÉM</p>
+        <h1>Seu pet shop,<br><em>mais organizado.</em></h1>
+        <p class="intro">Gerencie clientes, seus melhores amigos e os serviços oferecidos em um só lugar.</p>
+        <a class="cta" href="#clientes">Começar a gerenciar <span>↓</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="circle">🐶</div>
+        <span class="float f1">♡ cuidado</span>
+        <span class="float f2">✦ bem-estar</span>
+        <div class="hero-note">
+          <b>Feito para quem ama pets</b>
+          <span>Organização simples, cuidado completo.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article>
+        <span class="stat-icon">♙</span>
+        <div><small>CLIENTES CADASTRADOS</small><strong id="total-clientes">—</strong></div>
+      </article>
+      <article>
+        <span class="stat-icon">🐾</span>
+        <div><small>PETS CADASTRADOS</small><strong id="total-pets">—</strong></div>
+      </article>
+      <article>
+        <span class="stat-icon">✦</span>
+        <div><small>SERVIÇOS DISPONÍVEIS</small><strong id="total-servicos">—</strong></div>
+      </article>
+    </section>
+
+    <section class="section" id="clientes">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / RELACIONAMENTO</p>
+          <h2>Clientes</h2>
+          <p class="muted">Mantenha os dados dos tutores sempre atualizados.</p>
+        </div>
+        <span class="pill">Cadastro</span>
+      </div>
+      <div class="panel">
+        <form id="form-cliente" class="form-grid">
+          <input type="hidden" id="cliente-id">
+          <label>Nome completo
+            <input id="cliente-nome" required maxlength="100" placeholder="Ex.: Ana Silva">
+          </label>
+          <label>E-mail
+            <input id="cliente-email" type="email" required placeholder="ana@email.com">
+          </label>
+          <label>Telefone
+            <input id="cliente-telefone" required placeholder="(00) 00000-0000">
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="cliente-submit">+ Adicionar cliente</button>
+            <button class="btn light hidden" type="button" id="cliente-cancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="list-head">
+        <h3>Lista de clientes</h3>
+        <span id="clientes-count" class="count">0 registros</span>
+      </div>
+      <div id="clientes-list" class="data-list"></div>
+    </section>
+
+    <section class="section tint" id="pets">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / NOSSOS AMIGOS</p>
+          <h2>Pets</h2>
+          <p class="muted">Cada pet merece um cadastro especial.</p>
+        </div>
+        <span class="pill">Cadastro</span>
+      </div>
+      <div class="panel">
+        <form id="form-pet" class="form-grid">
+          <input type="hidden" id="pet-id">
+          <label>Nome do pet
+            <input id="pet-nome" required placeholder="Ex.: Bob">
+          </label>
+          <label>Espécie
+            <select id="pet-especie" required>
+              <option value="">Selecione</option>
+              <option>Cachorro</option>
+              <option>Gato</option>
+              <option>Pássaro</option>
+              <option>Roedor</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Raça
+            <input id="pet-raca" placeholder="Ex.: Golden Retriever">
+          </label>
+          <label>Idade (anos)
+            <input id="pet-idade" type="number" min="0" value="0" required>
+          </label>
+          <label>Tutor responsável
+            <select id="pet-cliente" required>
+              <option value="">Carregando clientes...</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="pet-submit">+ Adicionar pet</button>
+            <button class="btn light hidden" type="button" id="pet-cancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="list-head">
+        <h3>Pets cadastrados</h3>
+        <span id="pets-count" class="count">0 registros</span>
+      </div>
+      <div id="pets-list" class="pet-grid"></div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / CUIDADO E BEM-ESTAR</p>
+          <h2>Nossos serviços</h2>
+          <p class="muted">Cadastre e atualize o catálogo de serviços.</p>
+        </div>
+        <span class="pill">Catálogo</span>
+      </div>
+      <div class="panel">
+        <form id="form-servico" class="form-grid">
+          <input type="hidden" id="servico-id">
+          <label>Nome do serviço
+            <input id="servico-nome" required placeholder="Ex.: Banho">
+          </label>
+          <label>Preço (R$)
+            <input id="servico-preco" type="number" min="0" step="0.01" required placeholder="45,00">
+          </label>
+          <label>Duração (minutos)
+            <input id="servico-duracao" type="number" min="1" value="30" required>
+          </label>
+          <label class="wide">Descrição
+            <input id="servico-descricao" placeholder="Descreva o que está incluído">
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="servico-submit">+ Adicionar serviço</button>
+            <button class="btn light hidden" type="button" id="servico-cancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="list-head">
+        <h3>Catálogo de serviços</h3>
+        <span id="servicos-count" class="count">0 registros</span>
+      </div>
+      <div id="servicos-list" class="service-grid"></div>
+    </section>
+
+    <section class="section tint" id="agendamentos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / HORÁRIOS E CUIDADO</p>
+          <h2>Agendamentos</h2>
+          <p class="muted">Marque um serviço para um dos pets cadastrados.</p>
+        </div>
+        <span class="pill">Agenda</span>
+      </div>
+
+      <div class="panel">
+        <form id="form-agendamento" class="form-grid">
+          <input type="hidden" id="agendamento-id">
+
+          <label>Tutor responsável
+            <select id="agendamento-cliente" required>
+              <option value="">Selecione o tutor</option>
+            </select>
+          </label>
+
+          <label>Pet
+            <select id="agendamento-pet" required>
+              <option value="">Selecione o pet</option>
+            </select>
+          </label>
+
+          <label>Serviço
+            <select id="agendamento-servico" required>
+              <option value="">Selecione o serviço</option>
+            </select>
+          </label>
+
+          <label>Data e horário
+            <input id="agendamento-datahora" type="datetime-local" required>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="agendamento-submit">+ Marcar serviço</button>
+            <button class="btn light hidden" type="button" id="agendamento-cancel">Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="list-head">
+        <h3>Serviços agendados</h3>
+        <span id="agendamentos-count" class="count">0 registros</span>
+      </div>
+      <div id="agendamentos-list" class="data-list"></div>
+    </section>
+
+    <footer>
+      <div class="brand">
+        <span class="logo">🐾</span>
+        <span>PetCare<small>GESTÃO PET SHOP</small></span>
+      </div>
+      <p>Projeto acadêmico · Programação Web II</p>
+      <span></span>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" class="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
